@@ -1,7 +1,7 @@
 /* Linker script to configure memory regions. */
 
 SEARCH_DIR(.)
-GROUP(-lgcc -lc -lnosys)
+GROUP(-lgcc -lc)
 
 _flash_size = 0x78000; /* bootloader starts at 0x78000 */
 _ram_size = 64K;
