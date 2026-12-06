@@ -37,7 +37,7 @@ jobs:
     - name: Install toolchain
       run: |
         sudo apt-get update
-        sudo apt-get install -y gcc-arm-none-eabi
+        sudo apt-get install -y gcc-arm-none-eabi picolibc-arm-none-eabi
         pip3 install intelhex adafruit-nrfutil
         pip3 install -r reloader/lib/mcuboot/scripts/requirements.txt
 
