@@ -15,8 +15,10 @@ CFLAGS += \
 	  -Ilib/nrfx/drivers/include \
 	  -Ilib/nrfx/mdk \
 	  -Ilib/nrfx/hal \
-	  -Isrc/boards/$(BOARD) -Isrc
-LDFLAGS += $(CFLAGS) -Wl,-Map=$(OBJDIR)/reloader.map -Lsrc -Llib/nrfx/mdk -T$(LDSCRIPT)
+	  -Isrc/boards/$(BOARD) -Isrc \
+	  --specs=picolibc.specs \
+	  -D__STARTUP_CLEAR_BSS -D__START=main
+LDFLAGS += $(CFLAGS) -nostartfiles -Wl,-Map=$(OBJDIR)/reloader.map -Lsrc -Llib/nrfx/mdk -T$(LDSCRIPT)
 
 APP = $(OBJDIR)/reloader.zip
 OBJS = main.o \
