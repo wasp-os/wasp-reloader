@@ -55,7 +55,8 @@ SECTIONS
 
     .text :
     {
-        *(.rodata.segment*)
+        /* in flashing order: the factory image overwrites the reloader */
+        *(SORT_BY_NAME(.rodata.segment*))
 
         *(.text*)
 
