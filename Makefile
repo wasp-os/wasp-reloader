@@ -35,6 +35,10 @@ OBJDIR = build-$(BOARD)
 OBJS := $(OBJS:%.o=$(OBJDIR)/%.o)
 
 all: $(APP)
+
+# Don't leave a package behind that fails its check
+.DELETE_ON_ERROR:
+
 $(OBJDIR)/reloader.elf: LDSCRIPT = nrf52832_xxaa.ld
 $(OBJDIR)/reloader.elf: $(OBJDIR) $(OBJS) $(LDFILE)
 	$(CROSS_COMPILE)gcc $(LDFLAGS) $(OBJS) -o $@
@@ -44,6 +48,7 @@ $(OBJDIR)/reloader.hex: $(OBJDIR)/reloader.elf
 
 $(OBJDIR)/reloader.zip : $(OBJDIR)/reloader.hex
 	python3 -m nordicsemi dfu genpkg --dev-type 0x0052 --application $< $@
+	tools/check_image.py $@
 
 ifeq ($(BOARD),pinetime)
 all : $(OBJDIR)/reloader-mcuboot.zip $(OBJDIR)/reloader-factory.zip
@@ -62,6 +67,7 @@ $(OBJDIR)/reloader-mcuboot.bin: $(OBJDIR)/reloader-mcuboot.elf
 
 $(OBJDIR)/reloader-mcuboot.zip : $(OBJDIR)/reloader-mcuboot.bin
 	python3 -m nordicsemi dfu genpkg --dev-type 0x0052 --application $< $@
+	tools/check_image.py $@
 
 FACTORY_OBJS = $(subst flash.o,factoryflash.o,$(OBJS))
 $(OBJDIR)/reloader-factory.elf: LDSCRIPT = nrf52832_xxaa.ld
@@ -73,6 +79,7 @@ $(OBJDIR)/reloader-factory.hex: $(OBJDIR)/reloader-factory.elf
 
 $(OBJDIR)/reloader-factory.zip : $(OBJDIR)/reloader-factory.hex
 	python3 -m nordicsemi dfu genpkg --dev-type 0x0052 --application $< $@
+	tools/check_image.py $@
 
 VPATH = src:lib/nrfx/drivers/src:lib/nrfx/mdk
 
